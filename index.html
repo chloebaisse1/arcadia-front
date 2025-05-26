@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link
       rel="stylesheet"
-      href="node_modules/bootstrap/dist/css/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
     />
     <link
       rel="stylesheet"
@@ -19,7 +19,7 @@
       <nav class="navbar navbar-expand-lg bg-body-tertiary">
         <div class="container-fluid">
           <img src="images/1.svg" alt="logo" class="logo" />
-          <a class="navbar-brand pt-2" href="/">Arcadia Zoo</a>
+          <a class="navbar-brand pt-2" href="#/">Arcadia Zoo</a>
           <button
             class="navbar-toggler"
             type="button"
@@ -34,13 +34,13 @@
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <a class="nav-link" href="/">Accueil</a>
-              </li>
-              <li class="nav-item" data-show "disconnected">
-                <a class="nav-link" href="/contact">Contact</a>
+                <a class="nav-link" href="#/">Accueil</a>
               </li>
               <li class="nav-item" data-show="disconnected">
-                <a class="nav-link" href="/signin">Connexion</a>
+                <a class="nav-link" href="#/contact">Contact</a>
+              </li>
+              <li class="nav-item" data-show="disconnected">
+                <a class="nav-link" href="#/signin">Connexion</a>
               </li>
 
               <li class="nav-item" data-show="connected">
@@ -58,24 +58,26 @@
 
     <footer class="footer">
       <p>&copy; 2024 Zoo Arcadia. Tous droits réservés.</p>
+
       <div class="adresse">
-        <span> <i class="bx bx-map"></i> Adresse</span>
+        <span><i class="bx bx-map"></i> Adresse</span>
         <p>51 rue du parc, 35800 Paimpont</p>
-        <div class="horaires">
-          <span> <i class="bx bx-time"></i> Horaires</span>
-          <p>Lundi - Dimache : 9h - 18h</p>
-          <div class="contact">
-            <span> <i class="bx bxs-phone"></i> Contact</span>
-            <p>
-              <a href="tel:+33612345678">+33 6 12 34 56 78</a>
-            </p>
-            <p><i class="bx bx-envelope"></i> Email : arcadiaazoo@gmail.com</p>
-          </div>
-        </div>
+      </div>
+
+      <div class="horaires">
+        <span> <i class="bx bx-time"></i> Horaires</span>
+        <p>Lundi - Dimanche : 9h - 18h</p>
+      </div>
+
+      <div class="contact">
+        <span> <i class="bx bxs-phone"></i> Contact</span>
+        <p><a href="tel:+33612345678">+33 6 12 34 56 78</a></p>
+        <p><i class="bx bx-envelope"></i> Email : arcadiaazoo@gmail.com</p>
       </div>
     </footer>
-    <script src="js/script.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script type="module" src="Router/router.js"></script>
-    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
   </body>
 </html>

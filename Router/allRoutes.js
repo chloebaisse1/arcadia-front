@@ -1,118 +1,126 @@
-import Route from "./Route.js"
+import Route from "./Route.js";
 
 //Définir ici vos routes
 export const allRoutes = [
-  new Route("/", "Accueil", "/pages/home.html", []),
+  new Route("#/", "Accueil", "/pages/home.html", []),
   new Route(
-    "/jungle",
+    "#/jungle",
     "Jungle",
     "/pages/habitats/jungle.html",
     [],
     "/js/like.js"
   ),
   new Route(
-    "/veterinaire",
+    "#/veterinaire",
     "Veterinaire",
     "/pages/veterinaire.html",
     ["ROLE_VETERINAIRE"],
     "/js/veterinaire.js"
   ),
   new Route(
-    "/employe",
+    "#/employe",
     "Employé",
     "/pages/employe.html",
     ["ROLE_EMPLOYEE"],
     "/js/employe.js"
   ),
   new Route(
-    "/savane",
+    "#/savane",
     "Savane",
     "/pages/habitats/savane.html",
     [],
     "/js/like.js"
   ),
   new Route(
-    "/marais",
+    "#/marais",
     "Marais",
     "/pages/habitats/marais.html",
     [],
     "/js/like.js"
   ),
-  new Route("/contact", "Contact", "/pages/contact.html", [], "/js/contact.js"),
-  new Route("/avis", "Avis", "/pages/avis.html", [], "/js/avis.js"),
   new Route(
-    "/signin",
+    "#/contact",
+    "Contact",
+    "/pages/contact.html",
+    [],
+    "/js/contact.js"
+  ),
+  new Route("#/avis", "Avis", "/pages/avis.html", [], "/js/avis.js"),
+  new Route(
+    "#/signin",
     "Connexion",
     "/pages/auth/signin.html",
     ["disconnected"],
     "/js/auth/signin.js"
   ),
   new Route(
-    "/signup",
+    "#/signup",
     "Inscription",
     "/pages/auth/signup.html",
     ["disconnected"],
     "/js/auth/signup.js"
   ),
-  new Route("/account", "Mon compte", "pages/auth/account.html", [
-    "ROLE_VETERINAIRE, ROLE_EMPLOYEE, ROLE_ADMIN",
+  new Route("#/account", "Mon compte", "pages/auth/account.html", [
+    "ROLE_VETERINAIRE",
+    "ROLE_EMPLOYEE",
+    "ROLE_ADMIN",
   ]),
   new Route(
-    "/editPassword",
+    "#/editPassword",
     "Changement de mot de passe",
-    ["ROLE_VETERINAIRE, ROLE_EMPLOYEE, ROLE_ADMIN"],
-    "pages/auth/editPassword.html"
+    "pages/auth/editPassword.html",
+    ["ROLE_VETERINAIRE", "ROLE_EMPLOYEE", "ROLE_ADMIN"]
   ),
   new Route(
-    "/dashboard",
+    "#/dashboard",
     "dashboard",
     "/pages/admin/dashboard.html",
     ["ROLE_ADMIN"],
     "/js/admin/dashboard.js"
   ),
   new Route(
-    "/admin/services",
+    "#/admin/services",
     "Services",
     "/pages/admin/services.html",
     ["ROLE_ADMIN"],
     "js/admin/services.js"
   ),
   new Route(
-    "/admin/habitats",
+    "#/admin/habitats",
     "Habitats",
     "/pages/admin/habitats.html",
     ["ROLE_ADMIN"],
     "js/admin/habitats.js"
   ),
   new Route(
-    "/admin/utilisateurs",
+    "#/admin/utilisateurs",
     "Utilisateurs",
     "/pages/admin/utilisateurs.html",
     ["ROLE_ADMIN"],
     "/js/admin/utilisateurs.js"
   ),
   new Route(
-    "/admin/animaux",
+    "#/admin/animaux",
     "Animaux",
     "/pages/admin/animaux.html",
     ["ROLE_ADMIN"],
     "js/admin/animaux.js"
   ),
   new Route(
-    "/admin/compteR",
+    "#/admin/compteR",
     "CompteR",
     "/pages/admin/compteR.html",
     ["ROLE_ADMIN"],
     "js/admin/compteRendu.js"
   ),
   new Route(
-    "/admin/horaires",
+    "#/admin/horaires",
     "Horaires",
     "/pages/admin/horaires.html",
     ["ROLE_ADMIN"],
     "/js/admin/horaires.js"
   ),
-]
+];
 
 //Le titre s'affiche comme ceci : Route.titre - websitename
-export const websiteName = "Zoo Arcadia"
+export const websiteName = "Zoo Arcadia";
