@@ -1,6 +1,6 @@
 // Fonction pour récupérer les likes actuels de l'API
 async function fetchLikes() {
-  const url = `http://localhost:8080/likes`
+  const url = `http://localhost:8000/likes`
 
   try {
     const response = await fetch(url, {
@@ -33,7 +33,7 @@ async function fetchLikes() {
 
 // Fonction pour envoyer un like à l'API
 async function sendLike(animalId, button) {
-  const url = `http://localhost:8080/like/${animalId}`
+  const url = `http://localhost:8000/like/${animalId}`
 
   // Désactive temporairement le bouton pour éviter les spams
   button.disabled = true

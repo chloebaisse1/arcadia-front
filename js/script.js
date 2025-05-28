@@ -1,7 +1,7 @@
 const tokenCookieName = "accesstoken"
 const RoleCookieName = "role"
 const signoutBtn = document.getElementById("signout-btn")
-const apiUrl = "http://localhost:8080/api/"
+const apiUrl = "http://localhost:8000/api/"
 
 // Éléments pour afficher les comptes rendus
 const compteRenduContainer = document.getElementById("compte-rendu-container") // Assurez-vous d'avoir cet élément dans votre HTML

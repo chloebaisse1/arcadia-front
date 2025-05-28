@@ -14,7 +14,7 @@ function getToken() {
 console.log("Fichier compteR.js chargé")
 
 document.addEventListener("DOMContentLoaded", () => {
-  const apiUrl = "http://localhost:8080/api/compteR" // URL de votre API
+  const apiUrl = "http://localhost:8000/api/compteR" // URL de votre API
   const compteRenduTable = document.getElementById("compte-rendu-table")
   const filterForm = document.getElementById("filter-form") // Récupérer le formulaire
 

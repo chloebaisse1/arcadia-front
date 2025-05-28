@@ -42,13 +42,13 @@ function checkCredentials() {
         // Redirection en fonction du rôle
         const roles = result.roles
         if (roles.includes("ROLE_VETERINAIRE")) {
-          window.location.replace("/veterinaire")
+          window.location.replace("#/veterinaire")
         } else if (roles.includes("ROLE_EMPLOYEE")) {
-          window.location.replace("/employe")
+          window.location.replace("#/employe")
         } else if (roles.includes("ROLE_ADMIN")) {
-          window.location.replace("/dashboard")
+          window.location.replace("#/dashboard")
         } else {
-          window.location.replace("/") // Page par défaut si aucun rôle ne correspond
+          window.location.replace("#/") // Page par défaut si aucun rôle ne correspond
         }
       }
     })

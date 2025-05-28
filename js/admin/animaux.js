@@ -1,6 +1,6 @@
 // animaux.js
 
-const apiUrl = "http://localhost:8080/api/animal"
+const apiUrl = "http://localhost:8000/api/animal"
 const animalForm = document.getElementById("animalForm")
 const animauxTable = document
   .getElementById("animauxTable")

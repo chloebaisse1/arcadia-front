@@ -155,7 +155,7 @@ textarea {
 }
 
 .service-list th {
-  background-color: #f2f2f2;
+  background-color: #9eb16a;
 }
 
 .service-list tr:hover {
@@ -165,8 +165,14 @@ textarea {
 .delete-btn {
   background-color: #f44336;
 }
+.delete-btn:hover {
+  background-color: #f44336;
+}
 
 .edit-btn {
+  background-color: #c0896c;
+}
+.edit-btn:hover {
   background-color: #c0896c;
 }
 
@@ -194,7 +200,7 @@ textarea {
 }
 
 .habitat-list th {
-  background-color: #f2f2f2;
+  background-color: #9eb16a;
 }
 
 .habitat-list tr:hover {
@@ -225,7 +231,7 @@ textarea {
 }
 
 .user-list th {
-  background-color: #f2f2f2;
+  background-color: #9eb16a;
 }
 
 .user-list tr:hover {
@@ -256,7 +262,7 @@ textarea {
 }
 
 .animal-list th {
-  background-color: #f2f2f2;
+  background-color: #9eb16a;
 }
 
 .animal-list tr:hover {
@@ -264,34 +270,44 @@ textarea {
 }
 
 /*********************/
-/* horaires section */
+/* formulaire horaires */
 
-.horaire {
-  margin: 20px;
-}
 .horaire-list {
   margin-top: 20px;
+  padding: 0 20px;
 }
 
-.horaire-list table {
-  width: 100%;
-  border-collapse: collapse;
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
 }
 
-.horaire-list th,
-.horaire-list td {
+.form-group {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input {
   padding: 10px;
-  margin: 20px;
-  border: 1px solid #ddd;
-  text-align: left;
+  border: 1px solid #ccc;
+  border-radius: 5px;
 }
 
-.horaire-list th {
-  background-color: #f2f2f2;
-}
+@media (max-width: 600px) {
+  form {
+    padding: 10px;
+  }
 
-.horaire-list tr:hover {
-  background-color: #f9f9f9;
+  .form-group input {
+    width: 100%;
+  }
 }
 
 /**************************/
@@ -427,4 +443,7 @@ td[colspan="8"] {
 canvas {
   width: 400px;
   height: 400px;
+}
+main {
+  flex: 1;
 }

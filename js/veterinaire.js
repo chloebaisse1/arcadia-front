@@ -75,7 +75,7 @@ function EnvoyerCompteR(event) {
     body: raw,
   }
 
-  fetch("http://localhost:8080/api/compteR", requestOptions)
+  fetch("http://localhost:8000/api/compteR", requestOptions)
     .then((response) => {
       console.log("Réponse brute:", response) // Affiche la réponse brute
       return response.text() // Obtenez le texte brut d'abord

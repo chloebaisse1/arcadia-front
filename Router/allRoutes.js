@@ -1,4 +1,4 @@
-import Route from "./Route.js";
+import Route from "./Route.js"
 
 //Définir ici vos routes
 export const allRoutes = [
@@ -83,14 +83,14 @@ export const allRoutes = [
     "Services",
     "/pages/admin/services.html",
     ["ROLE_ADMIN"],
-    "js/admin/services.js"
+    "/js/admin/services.js"
   ),
   new Route(
     "#/admin/habitats",
     "Habitats",
     "/pages/admin/habitats.html",
     ["ROLE_ADMIN"],
-    "js/admin/habitats.js"
+    "/js/admin/habitats.js"
   ),
   new Route(
     "#/admin/utilisateurs",
@@ -104,14 +104,14 @@ export const allRoutes = [
     "Animaux",
     "/pages/admin/animaux.html",
     ["ROLE_ADMIN"],
-    "js/admin/animaux.js"
+    "/js/admin/animaux.js"
   ),
   new Route(
     "#/admin/compteR",
     "CompteR",
     "/pages/admin/compteR.html",
     ["ROLE_ADMIN"],
-    "js/admin/compteRendu.js"
+    "/js/admin/compteRendu.js"
   ),
   new Route(
     "#/admin/horaires",
@@ -120,7 +120,7 @@ export const allRoutes = [
     ["ROLE_ADMIN"],
     "/js/admin/horaires.js"
   ),
-];
+]
 
 //Le titre s'affiche comme ceci : Route.titre - websitename
-export const websiteName = "Zoo Arcadia";
+export const websiteName = "Zoo Arcadia"

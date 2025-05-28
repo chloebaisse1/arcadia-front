@@ -1,42 +1,52 @@
-const API_URL = "http://localhost:8080/api/service"
+console.log("✅ services.js bien chargé")
 
-// Création d'un service
-document
-  .getElementById("serviceForm")
-  .addEventListener("submit", async function (e) {
-    e.preventDefault()
+const API_URL = "http://localhost:8000/api/service"
 
-    const serviceName = document.getElementById("serviceName").value
-    const serviceDescription =
-      document.getElementById("serviceDescription").value
+initServicePage()
 
-    const newService = {
-      name: serviceName,
-      description: serviceDescription,
+function initServicePage() {
+  // Attendre un petit délai pour s'assurer que le DOM est prêt
+  setTimeout(() => {
+    const form = document.getElementById("serviceForm")
+    const table = document.querySelector("#servicesTable tbody")
+
+    if (!form || !table) {
+      console.warn("⛔ Le DOM n'est pas encore prêt. Réessai dans 100ms…")
+      return initServicePage()
     }
 
-    try {
-      const response = await fetch(API_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newService),
-      })
+    form.addEventListener("submit", createService)
+    loadServices()
+  }, 100)
+}
 
-      if (response.ok) {
-        alert("Service créé avec succès")
-        loadServices() // Recharger la liste des services
-        this.reset() // Réinitialiser le formulaire ici
-      } else {
-        alert("Erreur lors de la création du service")
-      }
-    } catch (error) {
-      console.error("Erreur:", error)
+async function createService(e) {
+  e.preventDefault()
+
+  const serviceName = document.getElementById("serviceName").value
+  const serviceDescription = document.getElementById("serviceDescription").value
+
+  const newService = { name: serviceName, description: serviceDescription }
+
+  try {
+    const response = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newService),
+    })
+
+    if (response.ok) {
+      alert("Service créé avec succès")
+      loadServices()
+      e.target.reset()
+    } else {
+      alert("Erreur lors de la création du service")
     }
-  })
+  } catch (error) {
+    console.error("Erreur:", error)
+  }
+}
 
-// Afficher la liste des services
 async function loadServices() {
   try {
     const response = await fetch(API_URL)
@@ -45,16 +55,18 @@ async function loadServices() {
     const servicesTable = document.querySelector("#servicesTable tbody")
     servicesTable.innerHTML = ""
 
+    console.log("📦 Services chargés :", services)
+
     services.forEach((service) => {
       const row = document.createElement("tr")
       row.innerHTML = `
-                <td>${service.name}</td>
-                <td>${service.description}</td>
-                <td>
-                    <button class="btn edit-btn" data-id="${service.id}"><i class="bx bx-edit"></i> Modifier</button>
-                    <button class="btn delete-btn" data-id="${service.id}"><i class="bx bx-trash"></i> Supprimer</button>
-                </td>
-            `
+        <td>${service.name}</td>
+        <td>${service.description}</td>
+        <td>
+          <button class="btn edit-btn" data-id="${service.id}"><i class="bx bx-edit"></i> Modifier</button>
+          <button class="btn delete-btn" data-id="${service.id}"><i class="bx bx-trash"></i> Supprimer</button>
+        </td>
+      `
       servicesTable.appendChild(row)
     })
 
@@ -70,7 +82,6 @@ async function loadServices() {
   }
 }
 
-// Modifier un service
 async function editService(event) {
   const serviceId = event.target.dataset.id
   const serviceName = prompt("Entrez le nouveau nom du service:")
@@ -78,23 +89,18 @@ async function editService(event) {
     "Entrez la nouvelle description du service:"
   )
 
-  const updatedService = {
-    name: serviceName,
-    description: serviceDescription,
-  }
+  const updatedService = { name: serviceName, description: serviceDescription }
 
   try {
     const response = await fetch(`${API_URL}/${serviceId}`, {
       method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedService),
     })
 
     if (response.ok) {
       alert("Service modifié avec succès")
-      loadServices() // Recharger la liste des services
+      loadServices()
     } else {
       alert("Erreur lors de la modification du service")
     }
@@ -103,7 +109,6 @@ async function editService(event) {
   }
 }
 
-// Supprimer un service
 async function deleteService(event) {
   const serviceId = event.target.dataset.id
 
@@ -115,7 +120,7 @@ async function deleteService(event) {
 
       if (response.ok) {
         alert("Service supprimé avec succès")
-        loadServices() // Recharger la liste des services
+        loadServices()
       } else {
         alert("Erreur lors de la suppression du service")
       }
@@ -124,6 +129,3 @@ async function deleteService(event) {
     }
   }
 }
-
-// Charger les services au démarrage
-document.addEventListener("DOMContentLoaded", loadServices)

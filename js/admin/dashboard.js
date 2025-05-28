@@ -1,5 +1,5 @@
 async function fetchLikesData() {
-  const response = await fetch("http://localhost:8080/api/likes")
+  const response = await fetch("http://localhost:8000/api/likes")
   const data = await response.json()
   console.log("Données des likes récupérées :", data) // Log des données
   return data

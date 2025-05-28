@@ -1,53 +1,45 @@
 document.addEventListener("DOMContentLoaded", async () => {
-  const horairesTableBody = document.getElementById("horairesTbody")
+  const horaireForm = document.getElementById("horaireForm")
+  const horaireList = document.getElementById("horaireList")
 
-  // Fonction pour récupérer les horaires
+  let horaires = await fetchHoraires()
+  displayHoraires(horaires)
+
   async function fetchHoraires() {
     try {
-      const response = await fetch("http://localhost:8080/api/horaire")
-      if (!response.ok)
+      const response = await fetch("http://localhost:8000/api/horaire")
+      if (!response.ok) {
         throw new Error("Erreur lors de la récupération des horaires")
+      }
       return await response.json()
     } catch (error) {
-      console.error(error)
+      console.error("❌ Erreur fetchHoraires :", error)
       return []
     }
   }
 
-  // Fonction pour afficher les horaires dans le tableau
   function displayHoraires(horaires) {
-    horairesTableBody.innerHTML = ""
-    horaires.forEach((horaire) => {
-      const jour = horaire.jour || "Non défini"
-      const ouverture = horaire.ouverture || "Non défini"
-      const fermeture = horaire.fermeture || "Non défini"
+    horaireList.innerHTML = ""
 
+    horaires.forEach((horaire) => {
       const row = document.createElement("tr")
       row.innerHTML = `
-          <td>${jour}</td>
-          <td>${ouverture}</td>
-          <td>${fermeture}</td>
-          <td>
-              <button class="btn edit-btn" onclick="editHoraire(${horaire.id})">
-                  <i class="bx bx-edit"></i> Modifier
-              </button>
-              <button class="btn delete-btn" onclick="deleteHoraire(${horaire.id})">
-                  <i class="bx bx-trash"></i> Supprimer
-              </button>
-          </td>
+        <td>${horaire.jour}</td>
+        <td>${horaire.ouverture}</td>
+        <td>${horaire.fermeture}</td>
+        <td>
+          <button onclick="editHoraire(${horaire.id})">Modifier</button>
+          <button onclick="deleteHoraire(${horaire.id})">Supprimer</button>
+        </td>
       `
-      horairesTableBody.appendChild(row)
+      horaireList.appendChild(row)
     })
   }
 
-  // Récupérer et afficher les horaires
-  const horaires = await fetchHoraires()
-  displayHoraires(horaires)
-
-  // Gestion du formulaire de création d'horaire
-  const horaireForm = document.getElementById("horaireForm")
+  // Création ou modification d'un horaire
   horaireForm.addEventListener("submit", async (event) => {
     event.preventDefault()
+
     const formData = new FormData(horaireForm)
     const newHoraire = {
       jour: formData.get("horaireJour"),
@@ -55,40 +47,71 @@ document.addEventListener("DOMContentLoaded", async () => {
       fermeture: formData.get("horaireFermeture"),
     }
 
-    try {
-      const response = await fetch("https://localhost:8000/api/horaire", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(newHoraire),
-      })
+    const editId = horaireForm.dataset.editId
 
-      if (!response.ok)
-        throw new Error("Erreur lors de la création de l'horaire")
-      const createdHoraire = await response.json()
-      displayHoraires([...horaires, createdHoraire])
+    try {
+      let response
+
+      if (editId) {
+        // Modification
+        response = await fetch(`http://localhost:8000/api/horaire/${editId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newHoraire),
+        })
+        delete horaireForm.dataset.editId
+      } else {
+        // Création
+        response = await fetch("http://localhost:8000/api/horaire", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newHoraire),
+        })
+      }
+
+      if (!response.ok) {
+        throw new Error("Échec de la requête")
+      }
+
+      horaires = await fetchHoraires()
+      displayHoraires(horaires)
       horaireForm.reset()
     } catch (error) {
-      console.error(error)
+      console.error("❌ Erreur lors de l'envoi du formulaire :", error)
     }
   })
 
-  // Rendre la fonction deleteHoraire accessible globalement
+  // Suppression
   window.deleteHoraire = async function (id) {
+    if (!confirm("Supprimer cet horaire ?")) return
+
     try {
-      const response = await fetch(`https://localhost:8000/api/horaire/${id}`, {
+      const response = await fetch(`http://localhost:8000/api/horaire/${id}`, {
         method: "DELETE",
       })
 
-      if (!response.ok)
-        throw new Error("Erreur lors de la suppression de l'horaire")
+      if (!response.ok) {
+        throw new Error("Erreur lors de la suppression")
+      }
 
-      // Récupérer à nouveau les horaires après suppression
-      const horaires = await fetchHoraires()
+      horaires = await fetchHoraires()
       displayHoraires(horaires)
     } catch (error) {
-      console.error(error)
+      console.error("❌ Erreur suppression :", error)
     }
+  }
+
+  // Modification
+  window.editHoraire = function (id) {
+    const horaire = horaires.find((h) => h.id === id)
+    if (!horaire) {
+      console.error("❌ Horaire introuvable pour modification")
+      return
+    }
+
+    document.getElementById("horaireJour").value = horaire.jour
+    document.getElementById("horaireOuverture").value = horaire.ouverture
+    document.getElementById("horaireFermeture").value = horaire.fermeture
+    horaireForm.dataset.editId = id
   }
 })
